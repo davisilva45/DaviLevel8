@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>D.E.R. Dock Escape</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="game">
+      <div class="action-area">
+        <div class="dinosaur-container">
+          <img
+            id="dino"
+            src="spinossauros.png"
+            class="dinosaur"
+            draggable="false"
+            onclick="shootDino()"
+          />
+        </div>
+
+        <div class="weapon-container" onclick="grabWeapon()">
+          <img src="weapon.png" class="weapon" />
+        </div>
+
+        <div class="paper-container" onclick="showModal()">
+          <img src="paper.png" class="paper" />
+        </div>
+
+        <div class="boat-click" onclick="nextEscapeRoomPage()"></div>
+
+        <div class="game-message" id="gameMessage"></div>
+
+        <div class="dino-health">
+          Spinosaurus Health: <span id="health">100</span>%
+        </div>
+      </div>
+
+      <div class="bottom-hud">
+        <div class="inventory">
+          <img src="biginventory.png" alt="Inventory" />
+        </div>
+      </div>
+
+      <div class="modal-background" id="levelModal">
+        <div class="modal">
+          <button class="close-button" onclick="closeModal()">X</button>
+
+          <h1>URGENT NOTE</h1>
+          <h2>FROM A D.E.R. SCIENTIST</h2>
+
+          <p>To whoever finds this,</p>
+          <p>
+            If you are reading this, the research facility has been overrun.
+          </p>
+          <p>
+            The Spinosaurus has escaped. I don't know how much time we have
+            left.
+          </p>
+          <p>
+            I left our last working net gun on the dock. It is your only chance
+            to stop the creature.
+          </p>
+          <p>
+            Take the net gun, aim carefully, and trap it before it reaches you.
+          </p>
+          <p>
+            Once it is down, run to the boat and escape. Do not wait for anyone.
+          </p>
+          <h3>PLEASE, GET OUT OF HERE.</h3>
+          <p>- A D.E.R. Scientist</p>
+        </div>
+      </div>
+
+      <div class="jumpscare" id="jumpscare">
+        <img src="spinossauros.png" class="death-dino" alt="Spinosaurus" />
+
+        <div class="death-modal">
+          <h1>YOU DIED</h1>
+          <p>The Spinosaurus caught you!</p>
+          <button onclick="restartGame()">RESTART</button>
+        </div>
+      </div>
+
+      <div class="escape-screen" id="escapeScreen"></div>
+
+      <audio id="backgroundMusic" src="backgroundsong.mp3" loop></audio>
+      <audio id="scream" src="scream.mp3" preload="auto"></audio>
+      <audio id="endSong" src="endsong.mp3"></audio>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
